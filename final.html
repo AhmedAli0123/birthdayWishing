@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You Are Special 💖</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="final-page">
+    <!-- Confetti container -->
+    <div class="confetti-container" id="confettiContainer"></div>
+    
+    <!-- Floating hearts container -->
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <div class="container">
+        <div class="content">
+            <!-- Big animated text -->
+            <h1 class="special-text" id="specialText">You are Special 💖</h1>
+            
+            <!-- Final birthday wish message -->
+            <div class="final-message" id="finalMessage">
+                <p>May your special day be as beautiful and wonderful as you are!</p>
+                <p>Wishing you endless happiness, love, and countless reasons to smile.</p>
+                <p class="signature">With all my love ❤️</p>
+            </div>
+            
+            <!-- Music toggle button (optional) -->
+            <button class="btn-music" id="musicBtn" onclick="toggleMusic()">
+                <span id="musicIcon">🎵</span>
+                <span id="musicText">Play Music</span>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Hidden audio element for background music - Use local music.mp3 in this folder -->
+    <audio id="backgroundMusic" loop src="music.mp3"></audio>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+

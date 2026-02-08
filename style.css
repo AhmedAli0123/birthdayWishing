@@ -1,0 +1,846 @@
+/* ============================================
+   ROMANTIC BIRTHDAY WEBSITE - STYLES
+   ============================================ */
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+    background: #0d0d0d;
+}
+
+body {
+    position: relative;
+    min-height: 100vh;
+    color: #e8e8e8;
+}
+
+/* ============================================
+   COMMON STYLES
+   ============================================ */
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 16px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Compliments & message pages - compact layout, align top */
+.compliments-page .container,
+.message-page .container {
+    align-items: flex-start;
+    padding-top: 24px;
+    padding-bottom: 24px;
+}
+
+.content {
+    text-align: center;
+    max-width: 800px;
+    width: 100%;
+    animation: fadeIn 1s ease-in;
+}
+
+/* Button Styles */
+.btn-primary {
+    background: linear-gradient(135deg, #ff9ec5 0%, #ff6b9d 100%);
+    color: white;
+    border: none;
+    padding: 12px 32px;
+    font-size: 16px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+    margin-top: 20px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 107, 157, 0.6);
+    background: linear-gradient(135deg, #ff6b9d 0%, #ff9ec5 100%);
+}
+
+.btn-primary:active {
+    transform: translateY(-1px);
+}
+
+/* Music Toggle Button */
+.btn-music {
+    background: rgba(30, 30, 30, 0.9);
+    color: #ff6b9d;
+    border: 2px solid #ff6b9d;
+    padding: 12px 30px;
+    font-size: 16px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.btn-music:hover {
+    background: #ff6b9d;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* ============================================
+   LANDING PAGE STYLES - Dark Theme
+   ============================================ */
+
+.landing-page {
+    background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 25%, #141414 50%, #1e1e1e 75%, #0f0f0f 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+
+/* Landing page card layout */
+.landing-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.landing-card {
+    background: rgba(30, 30, 30, 0.85);
+    padding: 40px 48px;
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 60px rgba(255, 107, 157, 0.08);
+    border: 1px solid rgba(255, 107, 157, 0.25);
+    text-align: center;
+    max-width: 480px;
+    animation: cardFadeIn 0.8s ease forwards;
+}
+
+@keyframes cardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.landing-gif {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    margin-bottom: 8px;
+    border-radius: 50%;
+    background: rgba(255, 107, 157, 0.08);
+    padding: 12px;
+    animation: gifFloat 3s ease-in-out infinite;
+}
+
+@keyframes gifFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.landing-greeting {
+    font-size: 1.2rem;
+    color: #ff9ec5;
+    margin-bottom: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.landing-subtitle {
+    font-size: 1rem;
+    color: #b8a0b0;
+    margin-top: -8px;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+/* Animated birthday text */
+.landing-card .animated-text {
+    margin-bottom: 8px;
+}
+
+.animated-text {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #ff6b9d;
+    margin-bottom: 24px;
+    opacity: 0;
+    text-shadow: 0 0 20px rgba(255, 107, 157, 0.5);
+    letter-spacing: 2px;
+    min-height: 60px;
+    display: inline-block;
+    animation: fadeInText 0.8s ease 0.6s forwards;
+}
+
+/* Blinking cursor animation for typing effect */
+@keyframes blink {
+    0%, 50% {
+        opacity: 1;
+    }
+    51%, 100% {
+        opacity: 0;
+    }
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInText {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Gradient background animation */
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ============================================
+   FLOATING HEARTS ANIMATION
+   ============================================ */
+
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    color: rgba(255, 107, 157, 0.7);
+    text-shadow: 0 0 10px rgba(255, 107, 157, 0.5);
+    animation: floatHeart 15s infinite ease-in-out;
+    opacity: 0;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(100vh) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) translateX(100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   COMPLIMENTS PAGE STYLES - Dark Theme
+   ============================================ */
+
+.compliments-page {
+    background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 50%, #141414 100%);
+    min-height: 100vh;
+}
+
+.page-title {
+    font-size: 2rem;
+    color: #ff6b9d;
+    margin-bottom: 24px;
+    text-shadow: 0 0 15px rgba(255, 107, 157, 0.5);
+    animation: fadeIn 1s ease;
+}
+
+.compliments-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.compliment-card {
+    background: rgba(30, 30, 30, 0.95);
+    padding: 16px 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 107, 157, 0.3);
+    cursor: pointer;
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideUp 0.5s ease forwards;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.compliment-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(255, 107, 157, 0.2);
+    border-color: rgba(255, 107, 157, 0.5);
+}
+
+/* Heart icon - visible by default */
+.card-heart-icon {
+    font-size: 1.75rem;
+    display: inline-block;
+    animation: heartPulse 2s ease infinite;
+}
+
+/* Compliment text - hidden until click */
+.card-compliment-text {
+    display: none;
+    font-size: 1rem;
+    color: #e8d5e0;
+    line-height: 1.5;
+    font-style: italic;
+    margin: 0;
+    text-align: center;
+}
+
+/* When revealed: hide heart, show text with slide animation */
+.compliment-card.revealed .card-heart-icon {
+    display: none;
+}
+
+.compliment-card.revealed .card-compliment-text {
+    display: block;
+    animation: slideUp 0.5s ease;
+}
+
+@keyframes heartPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Staggered animation delays for cards */
+.compliment-card:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.compliment-card:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.compliment-card:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+.compliment-card:nth-child(4) {
+    animation-delay: 0.8s;
+}
+
+.compliment-card:nth-child(5) {
+    animation-delay: 1s;
+}
+
+.compliment-card:nth-child(6) {
+    animation-delay: 1.2s;
+}
+
+@keyframes slideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   MESSAGE PAGE STYLES - Dark Theme Letter design
+   ============================================ */
+
+.message-page {
+    background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 40%, #141414 70%, #0f0f0f 100%);
+    min-height: 100vh;
+}
+
+/* Letter-style card */
+.message-letter {
+    background: linear-gradient(to bottom, #1e1e1e 0%, #252525 100%);
+    border-radius: 8px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 107, 157, 0.2);
+    padding: 0;
+    margin-bottom: 20px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+    overflow: hidden;
+    animation: letterReveal 0.8s ease forwards;
+}
+
+@keyframes letterReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.letter-header {
+    background: linear-gradient(135deg, #ff6b9d 0%, #ff9ec5 100%);
+    padding: 20px 24px;
+    text-align: center;
+}
+
+.letter-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.letter-title {
+    font-size: 36px;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: 600;
+    color: white;
+    margin: 20px;
+    letter-spacing: 2px;
+}
+
+/* Message container */
+.message-container {
+    padding: 28px 24px;
+    border-left: 3px solid rgba(255, 107, 157, 0.4);
+    margin: 0;
+}
+
+.message-text {
+    font-size: 1rem;
+    color: #e0d0da;
+    line-height: 1.8;
+    text-align: left;
+    font-family: Georgia, 'Times New Roman', serif;
+    min-height: 60px;
+}
+
+.typed-text {
+    display: inline;
+    white-space: pre-line;
+}
+
+/* Blinking cursor during typing */
+.typing-cursor {
+    display: inline-block;
+    color: #ff6b9d;
+    font-weight: bold;
+    animation: cursorBlink 0.8s infinite;
+    margin-left: 2px;
+}
+
+@keyframes cursorBlink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* Image placeholder */
+.message-container .image-placeholder {
+    margin-top: 24px;
+    height: 100px;
+    background: rgba(40, 40, 40, 0.6);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed rgba(255, 107, 157, 0.3);
+}
+
+.placeholder-content {
+    text-align: center;
+    color: #ff6b9d;
+}
+
+.heart-icon {
+    font-size: 1.75rem;
+    display: block;
+    margin-bottom: 6px;
+    animation: pulse 2s ease infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.placeholder-content p {
+    font-size: 0.9rem;
+    color: #b8a0b0;
+    margin: 0;
+}
+
+/* ============================================
+   FINAL PAGE STYLES - Dark Theme
+   ============================================ */
+
+.final-page {
+    background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 25%, #141414 50%, #1e1e1e 75%, #0f0f0f 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    min-height: 100vh;
+}
+
+.special-text {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #ff6b9d;
+    margin-bottom: 24px;
+    text-shadow: 0 0 25px rgba(255, 107, 157, 0.5);
+    letter-spacing: 2px;
+    animation: fadeInScale 2s ease;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.final-message {
+    background: rgba(30, 30, 30, 0.95);
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    margin-bottom: 16px;
+    border: 1px solid rgba(255, 107, 157, 0.3);
+    animation: fadeIn 1.5s ease;
+}
+
+.final-message p {
+    font-size: 1rem;
+    color: #e8d5e0;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.final-message .signature {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #ff6b9d;
+    margin-top: 14px;
+    margin-bottom: 0;
+}
+
+/* ============================================
+   CONFETTI ANIMATION
+   ============================================ */
+
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #ff6b9d;
+    animation: confettiFall 5s infinite linear;
+    opacity: 0.9;
+    box-shadow: 0 0 8px rgba(255, 107, 157, 0.5);
+}
+
+.confetti:nth-child(2n) {
+    background: #ff9ec5;
+}
+
+.confetti:nth-child(3n) {
+    background: #e85a8a;
+}
+
+.confetti:nth-child(4n) {
+    background: #ffb3d0;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    .container {
+        padding: 12px;
+    }
+    
+    .landing-card {
+        padding: 28px 24px;
+        border-radius: 20px;
+    }
+    
+    .landing-gif {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 4px;
+    }
+    
+    .landing-greeting {
+        font-size: 1.1rem;
+    }
+    
+    .landing-subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 20px;
+    }
+    
+    .compliments-page .container,
+    .message-page .container {
+        align-items: center;
+        padding-top: 16px;
+        padding-bottom: 16px;
+    }
+    
+    .animated-text {
+        font-size: 2rem;
+        min-height: 50px;
+        margin-bottom: 20px;
+    }
+    
+    .special-text {
+        font-size: 2rem;
+        margin-bottom: 20px;
+    }
+    
+    .page-title {
+        font-size: 1.5rem;
+        margin-bottom: 18px;
+    }
+    
+    .compliments-container {
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+    
+    .compliment-card {
+        padding: 12px 16px;
+        min-height: 48px;
+        border-radius: 12px;
+    }
+    
+    .card-heart-icon {
+        font-size: 1.5rem;
+    }
+    
+    .card-compliment-text {
+        font-size: 0.95rem;
+    }
+    
+    .letter-header {
+        padding: 16px 20px;
+    }
+    
+    .letter-title {
+        font-size: 1.1rem;
+    }
+    
+    .message-container {
+        padding: 20px 18px;
+    }
+    
+    .message-text {
+        font-size: 0.95rem;
+    }
+    
+    .message-container .image-placeholder {
+        height: 80px;
+        margin-top: 18px;
+    }
+    
+    .heart-icon {
+        font-size: 1.5rem;
+    }
+    
+    .final-message {
+        padding: 18px;
+        margin-bottom: 14px;
+    }
+    
+    .final-message p {
+        font-size: 0.95rem;
+    }
+    
+    .btn-primary {
+        padding: 10px 24px;
+        font-size: 14px;
+        margin-top: 16px;
+    }
+    
+    .btn-music {
+        padding: 10px 20px;
+        font-size: 14px;
+        margin-top: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .landing-card {
+        padding: 24px 20px;
+        border-radius: 18px;
+    }
+    
+    .landing-gif {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .landing-greeting {
+        font-size: 1rem;
+    }
+    
+    .landing-subtitle {
+        font-size: 0.9rem;
+        margin-bottom: 18px;
+    }
+    
+    .compliments-page .container,
+    .message-page .container {
+        align-items: center;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+    
+    .animated-text {
+        font-size: 1.65rem;
+        min-height: 44px;
+        margin-bottom: 16px;
+    }
+    
+    .special-text {
+        font-size: 1.65rem;
+        margin-bottom: 16px;
+    }
+    
+    .page-title {
+        font-size: 1.35rem;
+        margin-bottom: 14px;
+    }
+    
+    .compliments-container {
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+    
+    .compliment-card {
+        padding: 10px 14px;
+        min-height: 44px;
+        border-radius: 10px;
+    }
+    
+    .card-heart-icon {
+        font-size: 1.35rem;
+    }
+    
+    .card-compliment-text {
+        font-size: 0.9rem;
+    }
+    
+    .letter-header {
+        padding: 14px 16px;
+    }
+    
+    .letter-title {
+        font-size: 36px;
+    }
+    
+    .message-container {
+        padding: 16px 14px;
+    }
+    
+    .message-text {
+        font-size: 0.9rem;
+    }
+    
+    .message-container .image-placeholder {
+        height: 70px;
+        margin-top: 14px;
+    }
+    
+    .message-letter {
+        max-width: 100%;
+    }
+    
+    .final-message {
+        padding: 14px;
+    }
+    
+    .final-message p {
+        font-size: 0.9rem;
+    }
+    
+    .btn-primary {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+}
+
+/* Ensure content fits on small screens - allow scroll if needed */
+.compliments-page,
+.message-page {
+    overflow-y: auto;
+}
+
